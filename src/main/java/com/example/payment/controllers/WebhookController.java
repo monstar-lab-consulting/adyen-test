@@ -1,0 +1,42 @@
+package com.example.payment.controllers;
+
+import com.adyen.model.notification.NotificationRequest;
+import com.adyen.model.notification.NotificationRequestItem;
+import com.adyen.util.HMACValidator;
+import com.example.payment.configurations.ApplicationConfiguration;
+import org.apache.coyote.Response;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+import java.security.SignatureException;
+
+/**
+ * REST controller for receiving Adyen webhook notifications
+ */
+@RestController
+public class WebhookController {
+    private final Logger log = LoggerFactory.getLogger(WebhookController.class);
+
+    private final ApplicationConfiguration applicationConfiguration;
+
+    private final HMACValidator hmacValidator;
+
+    @Autowired
+    public WebhookController(ApplicationConfiguration applicationConfiguration, HMACValidator hmacValidator) {
+        this.applicationConfiguration = applicationConfiguration;
+        this.hmacValidator = hmacValidator;
+    }
+
+    @PostMapping("/webhooks")
+    public ResponseEntity<String> webhooks(@RequestBody String json) throws Exception {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+}
